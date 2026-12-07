@@ -1,14 +1,31 @@
+using App.Data;
 using App.Models;
+using App.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace App.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly AppDbContext _context;
+
+        public HomeController(AppDbContext context)
         {
-            return View();
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var model = new HomeVm
+            {
+                Slider = await _context.Sliders
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync()
+            };
+
+            return View(model);
         }
     }
 }

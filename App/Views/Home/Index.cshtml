@@ -1,17 +1,22 @@
-﻿<!-- Hero Section -->
+﻿@model App.ViewModels.HomeVm
+
+<!-- Hero Section -->
+@if (Model.Slider is not null)
+{
     <section id="hero" class="hero section dark-background">
 
-      <img src="~/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+      <img src="~/assets/img/@Model.Slider.ImageUrl" alt="" data-aos="fade-in">
 
       <div class="container">
-        <h2 data-aos="fade-up" data-aos-delay="100">Learning Today,<br>Leading Tomorrow</h2>
-        <p data-aos="fade-up" data-aos-delay="200">We are team of talented designers making websites with Bootstrap</p>
+        <h2 data-aos="fade-up" data-aos-delay="100">@Html.Raw(Model.Slider.Title)</h2>
+        <p data-aos="fade-up" data-aos-delay="200">@Model.Slider.Desc</p>
         <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
-          <a href="courses.html" class="btn-get-started">Get Started</a>
+          <a href="@Model.Slider.ButtonLink" class="btn-get-started">Get Started</a>
         </div>
       </div>
 
     </section><!-- /Hero Section -->
+}
 
     <!-- About Section -->
     <section id="about" class="about section">
@@ -363,7 +368,7 @@
 
           <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
             <div class="member">
-              <img src="assets/img/trainers/trainer-2.jpg" class="img-fluid" alt="">
+              <img src="~/assets/img/trainers/trainer-2.jpg" class="img-fluid" alt="">
               <div class="member-content">
                 <h4>Sarah Jhinson</h4>
                 <span>Marketing</span>
@@ -382,7 +387,7 @@
 
           <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
             <div class="member">
-              <img src="assets/img/trainers/trainer-3.jpg" class="img-fluid" alt="">
+              <img src="~/assets/img/trainers/trainer-3.jpg" class="img-fluid" alt="">
               <div class="member-content">
                 <h4>William Anderson</h4>
                 <span>Content</span>
