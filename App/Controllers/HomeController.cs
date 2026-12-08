@@ -22,7 +22,10 @@ namespace App.Controllers
             {
                 Slider = await _context.Sliders
                     .AsNoTracking()
-                    .FirstOrDefaultAsync()
+                    .FirstOrDefaultAsync(),
+                WhyUs = await _context.WhyUs
+                    .AsNoTracking()
+                    .ToListAsync()
             };
 
             return View(model);
